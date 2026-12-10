@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Rumo Certo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #142f46;
+        }
+
+        header {
+            background: #142f46;
+            padding: 23px 7%;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #79ddc5;
+        }
+
+        main {
+            width: min(950px, calc(100% - 40px));
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border: 1px solid #e2e8ef;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .apresentacao {
+            padding: 40px 32px;
+            background: #142f46;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detalhe {
+            width: 35px;
+            height: 3px;
+            background: #efb85b;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: 35px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .apresentacao p {
+            color: #cbd9e4;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .formulario {
+            padding: 35px 30px;
+            min-width: 0;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .descricao {
+            margin: 0 0 25px;
+            color: #526372;
+            font-size: 14px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe3eb;
+            border-radius: 8px;
+            background: #fbfcfd;
+            color: #142f46;
+            font: inherit;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #142f46;
+            outline-offset: 2px;
+        }
+
+        .ajuda {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #526372;
+            line-height: 1.5;
+        }
+
+        .erro-campo {
+            margin: 7px 0 0;
+            font-size: 13px;
+            color: #922727;
+            line-height: 1.5;
+        }
+
+        .aviso {
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #922727;
+            font-size: 14px;
+        }
+
+        .aviso p {
+            margin: 0;
+        }
+
+        .mostrar-senhas {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .mostrar-senhas input {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            padding: 0;
+            accent-color: #142f46;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #79ddc5;
+            color: #142f46;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #96e7d4;
+        }
+
+        .entrar {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #526372;
+        }
+
+        a {
+            color: #142f46;
+            text-underline-offset: 4px;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #efb85b;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                grid-template-columns: 1fr;
+                margin: 25px auto;
+            }
+
+            .apresentacao,
+            .formulario {
+                padding: 28px 24px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a th:href="@{/}" class="logo">
+            Rumo <span>Certo</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="apresentacao">
+            <div class="detalhe" aria-hidden="true"></div>
+
+            <h1>Comece pelo seu próximo objetivo.</h1>
+
+            <p>
+                Crie sua conta para planejar sua mudança de carreira.
+            </p>
+        </section>
+
+        <section class="formulario" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Criar conta</h2>
+            <p class="descricao">Preencha seus dados para começar.</p>
+
+            <form id="formCadastro"
+                  th:action="@{/cadastro}"
+                  th:object="${cadastro}"
+                  method="post">
+
+                <div th:if="${#fields.hasGlobalErrors()}"
+                     class="aviso"
+                     role="alert">
+                    <p th:each="erro : ${#fields.globalErrors()}"
+                       th:text="${erro}"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="nome">Seu nome</label>
+
+                    <input id="nome"
+                           th:field="*{nome}"
+                           type="text"
+                           autocomplete="name"
+                           maxlength="80"
+                           aria-describedby="erro-nome"
+                           required>
+
+                    <p id="erro-nome"
+                       th:if="${#fields.hasErrors('nome')}"
+                       th:errors="*{nome}"
+                       class="erro-campo"
+                       role="alert"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+
+                    <input id="email"
+                           th:field="*{email}"
+                           type="email"
+                           autocomplete="username"
+                           maxlength="254"
+                           placeholder="voce@exemplo.com"
+                           aria-describedby="erro-email"
+                           required>
+
+                    <p id="erro-email"
+                       th:if="${#fields.hasErrors('email')}"
+                       th:errors="*{email}"
+                       class="erro-campo"
+                       role="alert"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Crie uma senha</label>
+
+                    <input id="senha"
+                           name="senha"
+                           type="password"
+                           autocomplete="new-password"
+                           minlength="12"
+                           maxlength="64"
+                           aria-describedby="ajuda-senha erro-senha"
+                           required>
+
+                    <small id="ajuda-senha" class="ajuda">
+                        Use de 12 a 64 caracteres.
+                    </small>
+
+                    <p id="erro-senha"
+                       th:if="${#fields.hasErrors('senha')}"
+                       th:errors="*{senha}"
+                       class="erro-campo"
+                       role="alert"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmarSenha">Confirmar senha</label>
+
+                    <input id="confirmarSenha"
+                           name="confirmarSenha"
+                           type="password"
+                           autocomplete="new-password"
+                           minlength="12"
+                           maxlength="64"
+                           placeholder="Digite a senha novamente"
+                           aria-describedby="erro-confirmacao"
+                           required>
+
+                    <p id="erro-confirmacao"
+                       th:if="${#fields.hasErrors('confirmarSenha')}"
+                       th:errors="*{confirmarSenha}"
+                       class="erro-campo"
+                       role="alert"></p>
+                </div>
+
+                <label class="mostrar-senhas">
+                    <input id="mostrarSenhas"
+                           type="checkbox"
+                           aria-controls="senha confirmarSenha">
+                    Mostrar senhas
+                </label>
+
+                <button type="submit">Criar minha conta →</button>
+            </form>
+
+            <p class="entrar">
+                Já tem conta?
+                <a th:href="@{/login}">Entrar</a>
+            </p>
+
+            <a th:href="@{/}" class="voltar">
+                ← Voltar ao início
+            </a>
+        </section>
+    </main>
+
+    <script>
+        const senha = document.getElementById('senha');
+        const confirmacao = document.getElementById('confirmarSenha');
+        const mostrar = document.getElementById('mostrarSenhas');
+
+        mostrar.addEventListener('change', function () {
+            const tipo = mostrar.checked ? 'text' : 'password';
+            senha.type = tipo;
+            confirmacao.type = tipo;
+        });
+
+        function conferirSenhas() {
+            const diferentes =
+                confirmacao.value !== '' &&
+                senha.value !== confirmacao.value;
+
+            confirmacao.setCustomValidity(
+                diferentes ? 'As senhas não coincidem.' : ''
+            );
+        }
+
+        senha.addEventListener('input', conferirSenhas);
+        confirmacao.addEventListener('input', conferirSenhas);
+    </script>
+</body>
+</html>

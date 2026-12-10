@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Jornada | Rumo Certo</title>
+    <style>
+        :root {
+            --azul: #142f46;
+            --verde: #79ddc5;
+            --ambar: #efb85b;
+            --fundo: #f5f7fa;
+            --texto: #526372;
+            --borda: #dbe3eb;
+            --erro: #922727;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--azul);
+            background: var(--fundo);
+        }
+
+        .largura {
+            width: min(1050px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        header {
+            background: var(--azul);
+            color: white;
+        }
+
+        .menu {
+            min-height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--verde);
+        }
+
+        .voltar {
+            color: #d9e4ec;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 45px 0;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 310px minmax(0, 1fr);
+            align-items: start;
+            gap: 30px;
+        }
+
+        .apresentacao {
+            padding: 32px;
+            background: var(--azul);
+            color: white;
+            border-radius: 16px;
+        }
+
+        .passo {
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--ambar);
+            color: #cbd9e4;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 23px 0 16px;
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .apresentacao p {
+            color: #cbd9e4;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .lembrete {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #ffffff25;
+        }
+
+        .lembrete strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .lembrete p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .formulario {
+            min-width: 0;
+            padding: 32px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            background: white;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .descricao {
+            margin: 0 0 28px;
+            color: var(--texto);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .campo {
+            min-width: 0;
+        }
+
+        .completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            background: #fbfcfd;
+            color: var(--azul);
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--azul);
+            outline-offset: 2px;
+        }
+
+        [aria-invalid="true"] {
+            border-color: var(--erro);
+        }
+
+        .ajuda {
+            display: block;
+            margin-top: 7px;
+            color: var(--texto);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .erro-campo {
+            margin: 7px 0 0;
+            color: var(--erro);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .aviso-erro {
+            padding: 15px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: var(--erro);
+            font-size: 14px;
+        }
+
+        .aviso-erro p {
+            margin: 0;
+        }
+
+        .soft-skills {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .soft-skills h3 {
+            margin: 0 0 6px;
+        }
+
+        .soft-skills .ajuda {
+            margin: 0 0 8px;
+        }
+
+        .acoes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 23px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .acoes span {
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        button {
+            padding: 15px 24px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--verde);
+            color: var(--azul);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #96e7d4;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 23px 0;
+            border-top: 1px solid var(--borda);
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .apresentacao {
+                padding: 26px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .largura {
+                width: calc(100% - 32px);
+            }
+
+            main {
+                padding: 25px 0;
+            }
+
+            .formulario {
+                padding: 24px 20px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .acoes button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="largura menu">
+            <a th:href="@{/}" class="logo">Rumo <span>Certo</span></a>
+            <a th:href="@{/}" class="voltar">← Voltar ao início</a>
+        </div>
+    </header>
+
+    <main class="largura">
+        <div class="layout">
+            <aside class="apresentacao">
+                <span class="passo">Seu ponto de partida</span>
+                <h1>Vamos conhecer seu próximo objetivo.</h1>
+                <p>Conte de onde você vem e aonde quer chegar.</p>
+
+                <div class="lembrete">
+                    <strong>Sua experiência conta.</strong>
+                    <p>Habilidades da sua profissão atual podem ajudar na mudança.</p>
+                </div>
+            </aside>
+
+            <section class="formulario" aria-labelledby="titulo-perfil">
+                <h2 id="titulo-perfil">Seu perfil profissional</h2>
+                <p class="descricao">Preencha os campos para continuar. Os opcionais estão identificados.</p>
+
+                <form id="formJornada"
+                      th:action="@{/jornada}"
+                      th:object="${perfilForm}"
+                      method="post">
+                    <div th:if="${#fields.hasAnyErrors()}" class="aviso-erro" role="alert">
+                        <p>Confira os campos destacados antes de continuar.</p>
+                    </div>
+
+                    <div class="campos">
+                        <div class="campo completo">
+                            <label for="nome">Como podemos chamar você?</label>
+                            <input id="nome"
+                                   th:field="*{nome}"
+                                   type="text"
+                                   autocomplete="given-name"
+                                   maxlength="80"
+                                   placeholder="Seu primeiro nome"
+                                   th:attr="aria-invalid=${#fields.hasErrors('nome')}"
+                                   aria-describedby="erro-nome"
+                                   required>
+                            <p id="erro-nome" class="erro-campo" th:errors="*{nome}"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="profissaoAtual">Profissão atual</label>
+                            <input id="profissaoAtual"
+                                   th:field="*{profissaoAtual}"
+                                   type="text"
+                                   maxlength="100"
+                                   placeholder="Ex.: Analista de Compras"
+                                   th:attr="aria-invalid=${#fields.hasErrors('profissaoAtual')}"
+                                   aria-describedby="erro-profissao"
+                                   required>
+                            <p id="erro-profissao" class="erro-campo"
+                               th:errors="*{profissaoAtual}"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="carreiraDesejada">Carreira desejada</label>
+                            <input id="carreiraDesejada"
+                                   th:field="*{carreiraDesejada}"
+                                   list="sugestoes-carreira"
+                                   type="text"
+                                   maxlength="100"
+                                   placeholder="Ex.: Analista de Dados"
+                                   th:attr="aria-invalid=${#fields.hasErrors('carreiraDesejada')}"
+                                   aria-describedby="erro-carreira"
+                                   required>
+                            <datalist id="sugestoes-carreira">
+                                <option value="Backend"></option>
+                                <option value="Analista de Dados"></option>
+                                <option value="Assistente Administrativo"></option>
+                                <option value="Engenharia de Produção"></option>
+                                <option value="Enfermagem"></option>
+                                <option value="Vendas"></option>
+                                <option value="Cabeleireiro"></option>
+                                <option value="Especialista em Compras"></option>
+                                <option value="Biomedicina"></option>
+                            </datalist>
+                            <p id="erro-carreira" class="erro-campo"
+                               th:errors="*{carreiraDesejada}"></p>
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="habilidades">Habilidades técnicas (opcional)</label>
+                            <textarea id="habilidades"
+                                      th:field="*{habilidades}"
+                                      maxlength="1500"
+                                      placeholder="Ex.: Excel, SQL, Power BI"
+                                      th:attr="aria-invalid=${#fields.hasErrors('habilidades')}"
+                                      aria-describedby="ajuda-habilidades erro-habilidades"></textarea>
+                            <small id="ajuda-habilidades" class="ajuda">
+                                Liste as ferramentas e técnicas que você já usa.
+                            </small>
+                            <p id="erro-habilidades" class="erro-campo"
+                               th:errors="*{habilidades}"></p>
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="cursosConcluidos">Cursos concluídos (opcional)</label>
+                            <textarea id="cursosConcluidos"
+                                      th:field="*{cursosConcluidos}"
+                                      maxlength="2000"
+                                      rows="3"
+                                      th:attr="aria-invalid=${#fields.hasErrors('cursosConcluidos')}"
+                                      aria-describedby="ajuda-cursos-concluidos erro-cursos-concluidos"></textarea>
+                            <small id="ajuda-cursos-concluidos" class="ajuda">
+                                Use um título por linha, como aparece no catálogo. Exemplo: Java Básico.
+                            </small>
+                            <p id="erro-cursos-concluidos" class="erro-campo"
+                               th:errors="*{cursosConcluidos}"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="horasSemanais">Horas de estudo por semana</label>
+                            <input id="horasSemanais"
+                                   th:field="*{horasSemanais}"
+                                   type="number"
+                                   min="1"
+                                   max="168"
+                                   step="1"
+                                   placeholder="Ex.: 5"
+                                   th:attr="aria-invalid=${#fields.hasErrors('horasSemanais')}"
+                                   aria-describedby="erro-horas"
+                                   required>
+                            <p id="erro-horas" class="erro-campo"
+                               th:errors="*{horasSemanais}"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="orcamento">Orçamento mensal (R$)</label>
+                            <input id="orcamento"
+                                   th:field="*{orcamento}"
+                                   type="number"
+                                   min="0"
+                                   max="99999999.99"
+                                   step="0.01"
+                                   placeholder="Ex.: 0"
+                                   th:attr="aria-invalid=${#fields.hasErrors('orcamento')}"
+                                   aria-describedby="ajuda-orcamento erro-orcamento"
+                                   required>
+                            <small id="ajuda-orcamento" class="ajuda">
+                                Informe 0 se busca opções gratuitas.
+                            </small>
+                            <p id="erro-orcamento" class="erro-campo"
+                               th:errors="*{orcamento}"></p>
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="salarioAtual">Salário bruto mensal atual em R$ (opcional)</label>
+                            <input id="salarioAtual"
+                                   th:field="*{salarioAtual}"
+                                   type="number"
+                                   min="0"
+                                   max="99999999.99"
+                                   step="0.01"
+                                   placeholder="Ex.: 3500"
+                                   th:attr="aria-invalid=${#fields.hasErrors('salarioAtual')}"
+                                   aria-describedby="ajuda-salarioAtual erro-salarioAtual">
+                            <small id="ajuda-salarioAtual" class="ajuda">
+                                Informe o valor mensal antes dos descontos.
+                            </small>
+                            <p id="erro-salarioAtual" class="erro-campo"
+                               th:errors="*{salarioAtual}"></p>
+                        </div>
+                    </div>
+
+                    <section class="soft-skills" aria-labelledby="titulo-soft-skills">
+                        <h3 id="titulo-soft-skills">Habilidades comportamentais</h3>
+                        <p class="descricao">Autoavaliação opcional.</p>
+
+                        <div class="campos">
+                            <div class="campo">
+                                <label for="comunicacao">Comunicação</label>
+                                <p id="ajuda-comunicacao" class="ajuda">
+                                    Consigo explicar uma decisão para alguém de outra área?
+                                </p>
+                                <select id="comunicacao"
+                                        th:field="*{comunicacao}"
+                                        th:attr="aria-invalid=${#fields.hasErrors('comunicacao')}"
+                                        aria-describedby="ajuda-comunicacao erro-comunicacao">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="PRECISO_DESENVOLVER">Preciso desenvolver</option>
+                                    <option value="ESTOU_PRATICANDO">Estou praticando</option>
+                                    <option value="TENHO_FACILIDADE">Tenho facilidade</option>
+                                </select>
+                                <p id="erro-comunicacao" class="erro-campo"
+                                   th:errors="*{comunicacao}"></p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="organizacao">Organização</label>
+                                <p id="ajuda-organizacao" class="ajuda">
+                                    Consigo definir prioridades quando tenho várias tarefas com prazos próximos?
+                                </p>
+                                <select id="organizacao"
+                                        th:field="*{organizacao}"
+                                        th:attr="aria-invalid=${#fields.hasErrors('organizacao')}"
+                                        aria-describedby="ajuda-organizacao erro-organizacao">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="PRECISO_DESENVOLVER">Preciso desenvolver</option>
+                                    <option value="ESTOU_PRATICANDO">Estou praticando</option>
+                                    <option value="TENHO_FACILIDADE">Tenho facilidade</option>
+                                </select>
+                                <p id="erro-organizacao" class="erro-campo"
+                                   th:errors="*{organizacao}"></p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="trabalhoEmEquipe">Trabalho em equipe</label>
+                                <p id="ajuda-trabalhoEmEquipe" class="ajuda">
+                                    Compartilho informações e combino responsabilidades com quem trabalha comigo?
+                                </p>
+                                <select id="trabalhoEmEquipe"
+                                        th:field="*{trabalhoEmEquipe}"
+                                        th:attr="aria-invalid=${#fields.hasErrors('trabalhoEmEquipe')}"
+                                        aria-describedby="ajuda-trabalhoEmEquipe erro-trabalhoEmEquipe">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="PRECISO_DESENVOLVER">Preciso desenvolver</option>
+                                    <option value="ESTOU_PRATICANDO">Estou praticando</option>
+                                    <option value="TENHO_FACILIDADE">Tenho facilidade</option>
+                                </select>
+                                <p id="erro-trabalhoEmEquipe" class="erro-campo"
+                                   th:errors="*{trabalhoEmEquipe}"></p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="resolucaoDeProblemas">Resolução de problemas</label>
+                                <p id="ajuda-resolucaoDeProblemas" class="ajuda">
+                                    Investigo a causa de um problema antes de escolher uma solução?
+                                </p>
+                                <select id="resolucaoDeProblemas"
+                                        th:field="*{resolucaoDeProblemas}"
+                                        th:attr="aria-invalid=${#fields.hasErrors('resolucaoDeProblemas')}"
+                                        aria-describedby="ajuda-resolucaoDeProblemas erro-resolucaoDeProblemas">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="PRECISO_DESENVOLVER">Preciso desenvolver</option>
+                                    <option value="ESTOU_PRATICANDO">Estou praticando</option>
+                                    <option value="TENHO_FACILIDADE">Tenho facilidade</option>
+                                </select>
+                                <p id="erro-resolucaoDeProblemas" class="erro-campo"
+                                   th:errors="*{resolucaoDeProblemas}"></p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="adaptacao">Adaptação</label>
+                                <p id="ajuda-adaptacao" class="ajuda">
+                                    Consigo ajustar meu trabalho quando recebo feedback ou muda a prioridade?
+                                </p>
+                                <select id="adaptacao"
+                                        th:field="*{adaptacao}"
+                                        th:attr="aria-invalid=${#fields.hasErrors('adaptacao')}"
+                                        aria-describedby="ajuda-adaptacao erro-adaptacao">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="PRECISO_DESENVOLVER">Preciso desenvolver</option>
+                                    <option value="ESTOU_PRATICANDO">Estou praticando</option>
+                                    <option value="TENHO_FACILIDADE">Tenho facilidade</option>
+                                </select>
+                                <p id="erro-adaptacao" class="erro-campo"
+                                   th:errors="*{adaptacao}"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="acoes">
+                        <span>Um passo de cada vez.</span>
+                        <button type="submit">Salvar e continuar →</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="largura">Rumo Certo © 2026</div>
+    </footer>
+</body>
+</html>

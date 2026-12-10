@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu Plano | Rumo Certo</title>
+    <style>
+        :root {
+            --azul: #142f46;
+            --verde: #79ddc5;
+            --ambar: #efb85b;
+            --fundo: #f5f7fa;
+            --texto: #526372;
+            --borda: #dbe3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fundo);
+            color: var(--azul);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .largura {
+            width: min(1050px, calc(100% - 32px));
+            margin: auto;
+        }
+
+        header, .apresentacao {
+            background: var(--azul);
+            color: white;
+        }
+
+        .menu, nav, .trajeto, .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .menu {
+            min-height: 76px;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--verde);
+        }
+
+        nav a {
+            color: white;
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+        .sair {
+            padding: 8px 14px;
+            border: 1px solid #ffffff70;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 28px 0 48px;
+        }
+
+        .apresentacao {
+            padding: clamp(20px, 5vw, 32px);
+            border-radius: 16px;
+        }
+
+        .apresentacao p, .trajeto small {
+            color: #d9e4ec;
+        }
+
+        .trajeto {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #ffffff40;
+        }
+
+        .trajeto div {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .trajeto small {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .trajeto strong, h1, li {
+            overflow-wrap: anywhere;
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 36px);
+        }
+
+        p, li, dt {
+            line-height: 1.65;
+        }
+
+        .secao, .acoes {
+            margin-top: 24px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .grade-passos {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .card p, .card li, .card small, .subtitulo, dt {
+            color: var(--texto);
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .valor {
+            display: block;
+            margin: 8px 0;
+            font-size: 23px;
+        }
+
+        .habilidades {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        dt {
+            margin-top: 12px;
+        }
+
+        dd {
+            margin: 0;
+        }
+
+        details + details {
+            margin-top: 14px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .conteudo-etapa {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .link {
+            color: var(--azul);
+            text-underline-offset: 4px;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: var(--verde);
+            color: var(--azul);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 20px 0;
+            border-top: 1px solid var(--borda);
+            color: var(--texto);
+            font-size: 13px;
+        }
+
+        @media (max-width: 680px) {
+            .grade, .grade-passos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="largura menu">
+        <a th:href="@{/}" class="logo">Rumo <span>Certo</span></a>
+        <nav aria-label="Menu da conta">
+            <a th:href="@{/jornada}">Editar perfil</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="sair" type="submit">Sair</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="largura">
+    <p class="subtitulo" role="status">✓ Seu perfil está salvo.</p>
+
+    <section class="apresentacao" aria-labelledby="titulo-plano">
+        <h1 id="titulo-plano">
+            <span th:text="${perfil.nome}">Seu nome</span>,
+            este é seu ponto de partida.
+        </h1>
+        <p>Seu objetivo e os recursos disponíveis para a mudança.</p>
+        <div class="trajeto">
+            <div>
+                <small>Profissão atual</small>
+                <strong th:text="${perfil.profissaoAtual}"></strong>
+            </div>
+            <div>
+                <small>Carreira desejada</small>
+                <strong th:text="${perfil.carreiraDesejada}"></strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao card" th:if="${plano['salario'] != null}">
+        <div th:with="referencia=${plano['salario']},
+                      inferior=${plano['diferencaInferior']},
+                      superior=${plano['diferencaSuperior']}">
+            <h2>Comparação salarial</h2>
+            <p th:text="|${referencia.cargo()} · ${referencia.regiao()}|"></p>
+
+            <dl>
+                <dt th:text="${referencia.indicador()}"></dt>
+                <dd>
+                    <strong th:text="|R$ ${#numbers.formatDecimal(referencia.valorInferior(), 1, 'POINT', 2, 'COMMA')}|"></strong>
+                    <strong th:if="${referencia.valorSuperior() != null}"
+                            th:text="|a R$ ${#numbers.formatDecimal(referencia.valorSuperior(), 1, 'POINT', 2, 'COMMA')}|"></strong>
+                </dd>
+                <dt th:if="${perfil.salarioAtual != null}">Seu salário bruto mensal</dt>
+                <dd th:if="${perfil.salarioAtual != null}"
+                    th:text="|R$ ${#numbers.formatDecimal(perfil.salarioAtual, 1, 'POINT', 2, 'COMMA')}|"></dd>
+            </dl>
+
+            <ul th:if="${inferior != null}">
+                <li>
+                    <strong th:text="${superior == null ? 'Mediana' : 'Limite inferior'}"></strong>
+                    <span th:if="${inferior.signum() == 0}">igual ao seu salário atual</span>
+                    <span th:unless="${inferior.signum() == 0}"
+                          th:text="|R$ ${#numbers.formatDecimal(inferior.abs(), 1, 'POINT', 2, 'COMMA')} ${inferior.signum() > 0 ? 'acima' : 'abaixo'} do seu salário atual|"></span>
+                </li>
+                <li th:if="${superior != null}">
+                    <strong>Limite superior</strong>
+                    <span th:if="${superior.signum() == 0}">igual ao seu salário atual</span>
+                    <span th:unless="${superior.signum() == 0}"
+                          th:text="|R$ ${#numbers.formatDecimal(superior.abs(), 1, 'POINT', 2, 'COMMA')} ${superior.signum() > 0 ? 'acima' : 'abaixo'} do seu salário atual|"></span>
+                </li>
+            </ul>
+
+            <p>
+                <span th:text="${referencia.fonte()}"></span> ·
+                <a class="link" th:href="${referencia.link()}" target="_blank"
+                   rel="noopener noreferrer">Ver fonte</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="secao grade" aria-label="Tempo e orçamento">
+        <article class="card">
+            <h2>Tempo para aprender</h2>
+            <strong class="valor">
+                <span th:text="${perfil.horasDisponiveisPorSemana}"></span> h por semana
+            </strong>
+            <p>Distribua esse tempo em blocos na sua rotina.</p>
+        </article>
+
+        <article class="card">
+            <h2>Orçamento mensal</h2>
+            <strong class="valor"
+                    th:if="${perfil.orcamentoDisponivel != null}"
+                    th:text="|R$ ${#numbers.formatDecimal(perfil.orcamentoDisponivel, 1, 'POINT', 2, 'COMMA')}|"></strong>
+            <p th:if="${perfil.orcamentoDisponivel == null}">Orçamento ainda não informado.</p>
+            <p th:if="${perfil.orcamentoDisponivel != null and perfil.orcamentoDisponivel.signum() == 0}">
+                Priorize conteúdos gratuitos.
+            </p>
+            <p th:if="${perfil.orcamentoDisponivel != null and perfil.orcamentoDisponivel.signum() > 0}">
+                Use o valor informado como limite de gastos.
+            </p>
+        </article>
+    </section>
+
+    <section class="secao card">
+        <h2>Habilidades que você informou</h2>
+        <p class="habilidades" th:if="${!#strings.isEmpty(#strings.trim(perfil.habilidades))}"
+           th:text="${perfil.habilidades}"></p>
+        <p th:if="${#strings.isEmpty(#strings.trim(perfil.habilidades))}">
+            Você pode acrescentar suas habilidades em “Editar perfil”.
+        </p>
+    </section>
+
+    <section class="secao">
+        <h2>Seu próximo passo</h2>
+
+        <div th:if="${plano['disponivel']}">
+            <p class="subtitulo">
+                Plano inicial para <strong th:text="${plano['area']}"></strong>.
+            </p>
+
+            <div class="grade">
+                <article class="card">
+                    <h3>Habilidades identificadas</h3>
+                    <p th:if="${#lists.isEmpty(plano['identificadas'])}">
+                        Nenhuma habilidade da lista foi identificada no que você informou.
+                    </p>
+                    <ul th:unless="${#lists.isEmpty(plano['identificadas'])}">
+                        <li th:each="habilidade : ${plano['identificadas']}"
+                            th:text="${habilidade}"></li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Conhecimentos a conferir</h3>
+                    <p th:if="${#lists.isEmpty(plano['aDesenvolver'])}">
+                        Você informou todos os conhecimentos da lista inicial. Avance para a prática.
+                    </p>
+                    <ul th:unless="${#lists.isEmpty(plano['aDesenvolver'])}">
+                        <li th:each="habilidade : ${plano['aDesenvolver']}"
+                            th:text="${habilidade}"></li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="subtitulo">Separe suas habilidades por vírgulas ao editar o perfil.</p>
+
+            <div class="grade grade-passos">
+                <article class="card">
+                    <h3>Foco inicial</h3>
+                    <p th:text="${plano['foco']}"></p>
+                </article>
+                <article class="card">
+                    <h3>Sua semana</h3>
+                    <p>
+                        <strong th:text="${plano['minutosEstudo']}"></strong> minutos de estudo e
+                        <strong th:text="${plano['minutosPratica']}"></strong> minutos de prática.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Projeto para praticar</h3>
+                    <p th:text="${plano['atividade']}"></p>
+                </article>
+            </div>
+        </div>
+
+        <article class="card" th:unless="${plano['disponivel']}">
+            <h3>Trilha em preparação</h3>
+            <p th:text="${plano['mensagem']}"></p>
+            <p>Selecione uma das carreiras sugeridas ao editar o perfil.</p>
+        </article>
+    </section>
+
+    <section class="secao card"
+             th:if="${perfil.cursosConcluidos != null and !#strings.isEmpty(#strings.trim(perfil.cursosConcluidos))}">
+        <h2>Cursos concluídos</h2>
+        <p class="habilidades" th:text="${perfil.cursosConcluidos}"></p>
+    </section>
+
+    <section class="secao"
+             th:if="${plano['disponivel'] and (plano['area'] == 'Desenvolvimento backend' or !#lists.isEmpty(plano['graduacoes']))}">
+        <h2>Qual graduação combina com seu objetivo?</h2>
+        <p class="subtitulo">Clique no nome da graduação para ver instituição, duração e custos.</p>
+
+        <div th:if="${plano['area'] == 'Desenvolvimento backend'}">
+            <details class="card">
+                <summary>Análise e Desenvolvimento de Sistemas</summary>
+                <div class="conteudo-etapa">
+                    <small>Tecnólogo · 6 semestres</small>
+                    <p>Fatec Presidente Prudente (SP)</p>
+                    <p>Para quem quer praticar programação, banco de dados e desenvolvimento de aplicações.</p>
+                    <a class="link"
+                       href="https://fatecpp.cps.sp.gov.br/cursos-fatec/analise-e-desenvolvimento-de-sistemas/"
+                       target="_blank" rel="noopener noreferrer">Ver graduação</a>
+                    <p>Sem mensalidade. Considere deslocamento e material no seu orçamento.</p>
+                </div>
+            </details>
+
+            <details class="card">
+                <summary>Sistemas de Informação</summary>
+                <div class="conteudo-etapa">
+                    <small>Bacharelado · 8 semestres previstos</small>
+                    <p>EACH/USP, São Paulo (SP)</p>
+                    <p>Para quem quer desenvolver sistemas e entender como eles apoiam processos e equipes.</p>
+                    <a class="link"
+                       href="https://portal2026.each.usp.br/bacharelado-em-sistemas-de-informacao/"
+                       target="_blank" rel="noopener noreferrer">Ver graduação</a>
+                    <p>Sem mensalidade. Considere deslocamento e material no seu orçamento.</p>
+                </div>
+            </details>
+
+            <details class="card">
+                <summary>Engenharia de Software</summary>
+                <div class="conteudo-etapa">
+                    <small>Bacharelado · 8 semestres</small>
+                    <p>UFG, Cidade Ocidental (GO)</p>
+                    <p>Para quem quer aprofundar requisitos, arquitetura, qualidade e testes de software.</p>
+                    <a class="link"
+                       href="https://cidadeocidental.ufg.br/p/engenhariadesoftware"
+                       target="_blank" rel="noopener noreferrer">Ver graduação</a>
+                    <p>Sem mensalidade. Considere deslocamento e material no seu orçamento.</p>
+                </div>
+            </details>
+        </div>
+
+        <div th:if="${plano['area'] != 'Desenvolvimento backend'}">
+            <details class="card" th:each="formacao : ${plano['graduacoes']}">
+                <summary th:text="${formacao.nome()}"></summary>
+                <div class="conteudo-etapa">
+                    <small th:text="${formacao.tipo()}"></small>
+                    <p th:text="${formacao.instituicao()}"></p>
+                    <p th:text="|${formacao.modalidade()} · ${formacao.duracao()}|"></p>
+                    <p th:text="${formacao.custo()}"></p>
+                    <a class="link" th:href="${formacao.link()}" target="_blank"
+                       rel="noopener noreferrer">Ver graduação</a>
+                </div>
+            </details>
+        </div>
+
+        <p th:if="${plano['area'] == 'Desenvolvimento backend' and perfil.profissaoAtual != null and #strings.containsIgnoreCase(perfil.profissaoAtual, 'enferm')}">
+            Aproveite o que você conhece da rotina de saúde. Um primeiro projeto pode ser um controle de estoque
+            hospitalar com dados fictícios.
+        </p>
+    </section>
+
+    <section class="secao"
+             th:if="${plano['disponivel'] and plano['trilha'] != null and !#lists.isEmpty(plano['trilha'])}">
+        <h2>Sua trilha de estudos</h2>
+        <p class="subtitulo">Siga as etapas no seu ritmo.</p>
+
+        <details class="card" th:each="etapa : ${plano['trilha']}"
+                 th:with="jaConhece=${#lists.contains(plano['identificadas'], etapa.habilidade)},
+                          materialConcluido=${#lists.contains(plano['etapasComMaterialConcluido'], etapa)},
+                          extraConcluido=${plano['area'] == 'Desenvolvimento backend' and #sets.contains(plano['titulosConcluidos'], plano['formacoesBackend'][etapa.habilidade])}"
+                 th:open="${etapa.habilidade == plano['foco']}">
+            <summary>
+                <span th:text="|${etapa.ordem} · ${etapa.habilidade}|"></span>
+                <small th:if="${jaConhece}"> · Você já informou essa habilidade</small>
+            </summary>
+
+            <div class="conteudo-etapa">
+                <div th:unless="${jaConhece or materialConcluido}">
+                    <h3>O que estudar</h3>
+                    <p th:text="${etapa.estudar}"></p>
+                </div>
+
+                <h3>Coloque em prática</h3>
+                <p th:text="${etapa.praticar}"></p>
+                <p th:if="${materialConcluido}">Você já registrou o curso desta etapa.</p>
+
+                <a class="link"
+                   th:if="${!jaConhece and !materialConcluido and !#strings.isEmpty(etapa.link)}"
+                   th:href="${etapa.link}"
+                   th:text="${etapa.material}"
+                   target="_blank" rel="noopener noreferrer">Abrir material</a>
+
+                <div th:if="${!jaConhece and !extraConcluido and plano['area'] == 'Desenvolvimento backend'}"
+                     th:switch="${etapa.habilidade}">
+                    <h3>Videoaulas e cursos gratuitos</h3>
+                    <p th:case="'Lógica de programação'">
+                        <a class="link" href="https://www.cursoemvideo.com/curso/curso-de-algoritmo/"
+                           target="_blank" rel="noopener noreferrer">Curso de Algoritmo · 40 h</a>
+                        <br>Comece pelas aulas sobre variáveis e condições.
+                    </p>
+                    <p th:case="'Java'">
+                        <a class="link" href="https://www.cursoemvideo.com/curso/java-basico/"
+                           target="_blank" rel="noopener noreferrer">Java Básico · 40 h</a>
+                        <br>Assista à introdução e pratique com o primeiro programa.
+                    </p>
+                    <p th:case="'Git'">
+                        <a class="link" href="https://www.cursoemvideo.com/curso/curso-de-git-e-github/"
+                           target="_blank" rel="noopener noreferrer">Git e GitHub · 20 h</a>
+                        <br>Veja as aulas sobre repositório e commits.
+                    </p>
+                    <p th:case="'SQL'">
+                        <a class="link" href="https://www.cursoemvideo.com/curso/mysql/"
+                           target="_blank" rel="noopener noreferrer">MySQL · 40 h</a>
+                        <br>Comece por tabelas e consultas SELECT.
+                    </p>
+                    <p th:case="'APIs'">
+                        <a class="link" href="https://www.youtube.com/watch?v=LXRU-Z36GEU"
+                           target="_blank" rel="noopener noreferrer">Videoaula de Spring Boot · Michelli Brito</a>
+                        <br>Assista à parte de construção da API REST.
+                    </p>
+                    <p th:case="'Testes'">
+                        <a class="link" href="https://www.youtube.com/watch?v=F0EFN0LXuQg"
+                           target="_blank" rel="noopener noreferrer">Minicurso de JUnit 5</a>
+                        <br>Comece pelos exemplos de testes unitários.
+                    </p>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <section class="secao card"
+             th:if="${plano['area'] == 'Desenvolvimento backend'
+                 and perfil.orcamentoDisponivel != null
+                 and perfil.orcamentoDisponivel.signum() > 0
+                 and !#sets.contains(plano['titulosConcluidos'], 'java completo com projetos')
+                 and !#sets.contains(plano['titulosConcluidos'], 'java completo programacao orientada a objetos + projetos')}">
+        <h2>Curso pago para aprofundar</h2>
+        <p>Java Completo com Projetos · Udemy · 54 h de vídeo. Abrange Java, MySQL e Spring Boot.</p>
+        <p>Consulte o preço na plataforma e compare com o saldo do orçamento após os gastos com a faculdade.</p>
+        <a class="link" href="https://www.udemy.com/course/java-curso-completo/"
+           target="_blank" rel="noopener noreferrer">Consultar valor</a>
+    </section>
+
+    <section class="secao"
+             th:if="${plano['disponivel'] and plano['area'] != 'Desenvolvimento backend' and !#lists.isEmpty(plano['cursosLivres'])}">
+        <h2 th:text="${plano['area'] == 'Cabeleireiro' ? 'Formações para começar' : 'Cursos livres'}"></h2>
+
+        <details class="card" th:each="formacao : ${plano['cursosLivres']}">
+            <summary th:text="${formacao.nome()}"></summary>
+            <div class="conteudo-etapa">
+                <small th:text="${formacao.tipo()}"></small>
+                <p th:text="${formacao.instituicao()}"></p>
+                <p th:text="|${formacao.modalidade()} · ${formacao.duracao()}|"></p>
+                <p th:text="${formacao.custo()}"></p>
+                <a class="link" th:href="${formacao.link()}" target="_blank"
+                   rel="noopener noreferrer">Ver detalhes</a>
+            </div>
+        </details>
+    </section>
+
+    <div th:with="comunicacao=${perfil.comunicacao?.toString() == 'PRECISO_DESENVOLVER'},
+                  organizacao=${perfil.organizacao?.toString() == 'PRECISO_DESENVOLVER'},
+                  equipe=${perfil.trabalhoEmEquipe?.toString() == 'PRECISO_DESENVOLVER'},
+                  problemas=${perfil.resolucaoDeProblemas?.toString() == 'PRECISO_DESENVOLVER'},
+                  adaptacao=${perfil.adaptacao?.toString() == 'PRECISO_DESENVOLVER'}">
+        <section class="secao card" th:if="${comunicacao or organizacao or equipe or problemas or adaptacao}">
+            <h2>Habilidades para praticar</h2>
+            <ul>
+                <li th:if="${comunicacao}">
+                    <strong>Comunicação.</strong> Explique uma tarefa em dois minutos e peça que a pessoa diga o que entendeu.
+                </li>
+                <li th:if="${organizacao}">
+                    <strong>Organização.</strong> Liste as tarefas da semana e defina as três prioridades do dia.
+                </li>
+                <li th:if="${equipe}">
+                    <strong>Trabalho em equipe.</strong> Divida uma tarefa com alguém e combine quando revisar o andamento.
+                </li>
+                <li th:if="${problemas}">
+                    <strong>Resolução de problemas.</strong> Liste duas causas possíveis de um problema e confira as evidências.
+                </li>
+                <li th:if="${adaptacao}">
+                    <strong>Adaptação.</strong> Peça feedback sobre uma tarefa, aplique uma mudança e compare os resultados.
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <section id="catalogo-carreira" class="secao card"
+             th:if="${plano['disponivel']}"
+             th:attr="data-area=${plano['area']},
+                      data-cursos-url=@{/cursos},
+                      data-orcamento=${perfil.orcamentoDisponivel},
+                      data-habilidades=${#strings.listJoin(plano['identificadas'], '|')},
+                      data-concluidos=${#strings.setJoin(plano['titulosConcluidos'], '|')}">
+        <h2>Cursos para sua transição</h2>
+        <p id="status-cursos" role="status">Carregando cursos…</p>
+        <ul id="lista-cursos" hidden></ul>
+    </section>
+
+    <script>
+        (() => {
+            const catalogo = document.getElementById('catalogo-carreira');
+            if (!catalogo) {
+                return;
+            }
+
+            const status = document.getElementById('status-cursos');
+            const lista = document.getElementById('lista-cursos');
+            const moeda = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+
+            function normalizar(texto) {
+                return (texto ?? '').normalize('NFD')
+                    .replace(/\p{M}/gu, '')
+                    .toLowerCase()
+                    .replace(/[-\s]+/g, ' ')
+                    .trim();
+            }
+
+            const grupos = [
+                ['Desenvolvimento backend', 'Desenvolvimento back end', 'Backend',
+                    'Back end', 'Desenvolvedor backend', 'Desenvolvedor back end',
+                    'Programador backend', 'Programador back end'],
+                ['Análise de dados', 'Dados', 'Analista de dados'],
+                ['Área administrativa', 'Administrativo', 'Auxiliar administrativo',
+                    'Assistente administrativo'],
+                ['Engenharia de Produção', 'Engenheiro de Produção', 'Engenheira de Produção'],
+                ['Enfermagem', 'Enfermeiro', 'Enfermeira'],
+                ['Vendas', 'Vendedor', 'Vendedora', 'Consultor de Vendas'],
+                ['Cabeleireiro', 'Cabeleireira', 'Cabelereiro', 'Cabelereira', 'Colorista'],
+                ['Compras', 'Comprador', 'Compradora', 'Analista de Compras',
+                    'Especialista em Compras', 'Especialista de Compras', 'Procurement'],
+                ['Biomedicina', 'Biomédico', 'Biomédica', 'Ciências Biomédicas']
+            ].map(grupo => grupo.map(normalizar));
+
+            const area = normalizar(catalogo.dataset.area);
+            const areasAceitas = grupos.find(grupo => grupo.includes(area)) ?? [area];
+            const orcamento = Number(catalogo.dataset.orcamento ?? 0);
+            const filtrarPorOrcamento = area === 'desenvolvimento backend';
+            const habilidadesConhecidas = new Set(
+                (catalogo.dataset.habilidades ?? '').split('|').map(normalizar)
+            );
+            const cursosConcluidos = new Set(
+                (catalogo.dataset.concluidos ?? '').split('|')
+            );
+
+            function cursoJaConcluido(curso) {
+                const titulo = normalizar((curso.titulo ?? '').split(' · ', 1)[0])
+                    .replace(/^microsoft excel( 2016)? /, 'excel ')
+                    .replace(/\s*\[?\d+\s*(h|horas)\]?$/, '')
+                    .trim();
+
+                return titulo !== '' && cursosConcluidos.has(titulo);
+            }
+
+            function cursoIntrodutorioConhecido(curso) {
+                const titulo = normalizar(curso.titulo);
+                const nivelAvancado = /\b(intermediari[oa]|avancad[oa]|especializacao)\b/.test(titulo);
+
+                return !nivelAvancado && (
+                    (habilidadesConhecidas.has('excel') && /\bexcel\b/.test(titulo)) ||
+                    (habilidadesConhecidas.has('power bi') && /\bpower bi\b/.test(titulo))
+                );
+            }
+
+            function criarItem(curso) {
+                const item = document.createElement('li');
+                const titulo = document.createElement('strong');
+                titulo.textContent = curso.titulo || 'Sem título';
+                item.append(titulo);
+
+                const detalhes = [
+                    curso.instituicao,
+                    curso.cargaHoraria == null ? '' : `${curso.cargaHoraria} h`,
+                    curso.valor == null ? '' : moeda.format(curso.valor)
+                ].filter(Boolean).join(' · ');
+
+                if (detalhes) {
+                    const resumo = document.createElement('div');
+                    resumo.textContent = detalhes;
+                    item.append(resumo);
+                }
+
+                const endereco = curso.link?.trim();
+                if (endereco && /^https?:\/\//i.test(endereco)) {
+                    const link = document.createElement('a');
+                    link.className = 'link';
+                    link.href = endereco;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = 'Ver curso';
+                    item.append(link);
+                }
+
+                return item;
+            }
+
+            async function carregarCursos() {
+                try {
+                    const resposta = await fetch(catalogo.dataset.cursosUrl, {
+                        headers: { Accept: 'application/json' },
+                        cache: 'no-store'
+                    });
+
+                    if (!resposta.ok || resposta.redirected) {
+                        throw new Error('Falha na consulta de cursos');
+                    }
+
+                    const cursos = await resposta.json();
+                    const selecionados = cursos.filter(curso =>
+                        areasAceitas.includes(normalizar(curso.area)) &&
+                        !cursoJaConcluido(curso) &&
+                        !cursoIntrodutorioConhecido(curso) &&
+                        (!filtrarPorOrcamento || (curso.valor != null && Number(curso.valor) <= orcamento))
+                    );
+
+                    for (const curso of selecionados) {
+                        lista.append(criarItem(curso));
+                    }
+
+                    lista.hidden = selecionados.length === 0;
+                    status.textContent = selecionados.length
+                        ? ''
+                        : filtrarPorOrcamento
+                            ? 'Ainda não há cursos extras com preço informado dentro do orçamento.'
+                            : 'Ainda não há cursos extras cadastrados para esta área.';
+                } catch {
+                    status.textContent = 'Não foi possível carregar os cursos agora.';
+                }
+            }
+
+            carregarCursos();
+        })();
+    </script>
+
+    <div class="acoes">
+        <a class="botao" th:href="@{/jornada}">Editar meu perfil →</a>
+        <a class="link" th:href="@{/}">Voltar ao início</a>
+    </div>
+</main>
+
+<footer>
+    <div class="largura">Rumo Certo © 2026</div>
+</footer>
+</body>
+</html>

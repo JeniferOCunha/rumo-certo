@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Administração | Rumo Certo</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+
+        body {
+            margin: 0;
+            background: #f5f7fa;
+            color: #142f46;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        header, .card {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 1rem;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #142f46;
+            color: white;
+        }
+
+        h1, header p { margin: 0; }
+        header p { color: #79ddc5; }
+        h2 { margin: 0 0 1rem; }
+
+        .card {
+            background: white;
+            border: 1px solid #dce3eb;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        label { font-weight: 600; }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 0.6rem;
+            margin-top: 0.25rem;
+            border: 1px solid #8392a2;
+            border-radius: 0.5rem;
+            color: inherit;
+            font: inherit;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        button {
+            padding: 0.55rem 0.9rem;
+            border: 1px solid transparent;
+            border-radius: 0.5rem;
+            background: #79ddc5;
+            color: #142f46;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button.secundario { background: white; border-color: #8392a2; }
+        button.excluir { background: #fff0ee; color: #902d24; }
+        button:disabled { opacity: 0.65; cursor: wait; }
+
+        .tabela { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 0.65rem;
+            border-bottom: 1px solid #dce3eb;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        [role="status"]:empty { margin: 0; }
+        .erro, .erro-campo { color: #a32020; }
+        .erro-campo { font-size: 0.875rem; }
+        [aria-invalid="true"] { border-color: #a32020; }
+    </style>
+</head>
+
+<body>
+<main id="painel" th:attr="data-cursos-url=@{/cursos}">
+    <header>
+        <div>
+            <p>Rumo Certo</p>
+            <h1>Painel administrativo</h1>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
+    </header>
+
+    <section class="card" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Cadastrar curso</h2>
+
+        <form id="form-curso" novalidate>
+            <div class="campos">
+                <label>
+                    Título
+                    <input name="titulo" type="text" maxlength="255" required
+                           aria-describedby="erro-titulo">
+                    <small id="erro-titulo" class="erro-campo" hidden></small>
+                </label>
+
+                <label>
+                    Instituição
+                    <input name="instituicao" type="text" maxlength="255" required
+                           aria-describedby="erro-instituicao">
+                    <small id="erro-instituicao" class="erro-campo" hidden></small>
+                </label>
+
+                <label>
+                    Área
+                    <input name="area" type="text" list="areas-carreira"
+                           maxlength="255" required aria-describedby="erro-area">
+                    <small id="erro-area" class="erro-campo" hidden></small>
+                </label>
+
+                <label>
+                    Carga horária (h)
+                    <input name="cargaHoraria" type="number" min="1"
+                           max="2147483647" step="1"
+                           aria-describedby="erro-cargaHoraria">
+                    <small id="erro-cargaHoraria" class="erro-campo" hidden></small>
+                </label>
+
+                <label>
+                    Valor (R$)
+                    <input name="valor" type="number" min="0"
+                           max="9999999999.99" step="0.01"
+                           aria-describedby="erro-valor">
+                    <small id="erro-valor" class="erro-campo" hidden></small>
+                </label>
+
+                <label>
+                    Link do curso
+                    <input name="link" type="url" maxlength="255"
+                           aria-describedby="erro-link">
+                    <small id="erro-link" class="erro-campo" hidden></small>
+                </label>
+            </div>
+
+            <datalist id="areas-carreira">
+                <option value="Desenvolvimento backend"></option>
+                <option value="Análise de dados"></option>
+                <option value="Área administrativa"></option>
+            </datalist>
+
+            <div class="acoes">
+                <button id="salvar-curso" type="submit">Cadastrar</button>
+                <button id="cancelar-edicao" type="button" class="secundario" hidden>
+                    Cancelar edição
+                </button>
+            </div>
+        </form>
+
+        <p id="mensagem" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Cursos cadastrados</h2>
+        <p id="estado-lista" role="status"></p>
+
+        <div class="tabela">
+            <table id="tabela-cursos" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Instituição</th>
+                        <th scope="col">Área</th>
+                        <th scope="col">Carga horária (h)</th>
+                        <th scope="col">Valor (R$)</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-cursos"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    const urlCursos = document.getElementById('painel').dataset.cursosUrl;
+    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
+    const formulario = document.getElementById('form-curso');
+    const tituloFormulario = document.getElementById('titulo-formulario');
+    const salvar = document.getElementById('salvar-curso');
+    const cancelar = document.getElementById('cancelar-edicao');
+    const mensagem = document.getElementById('mensagem');
+    const estadoLista = document.getElementById('estado-lista');
+    const tabela = document.getElementById('tabela-cursos');
+    const lista = document.getElementById('lista-cursos');
+
+    const campos = Array.from(formulario.querySelectorAll('input'));
+    const moeda = new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    let idEmEdicao = null;
+    let operacaoEmAndamento = false;
+
+    async function requisitar(url, metodo = 'GET', dados) {
+        const headers = { Accept: 'application/json' };
+        const opcoes = { method: metodo, headers };
+
+        if (metodo !== 'GET') {
+            headers[csrfHeader] = csrfToken;
+        }
+
+        if (dados !== undefined) {
+            headers['Content-Type'] = 'application/json';
+            opcoes.body = JSON.stringify(dados);
+        }
+
+        const resposta = await fetch(url, opcoes);
+
+        if (resposta.redirected || resposta.status === 401) {
+            throw new Error('Sua sessão terminou. Entre novamente no Rumo Certo.');
+        }
+        if (resposta.status === 403) {
+            throw new Error('A operação exige uma sessão de administrador válida.');
+        }
+        if (resposta.status === 404) {
+            throw new Error('O curso solicitado não foi encontrado.');
+        }
+        if (!resposta.ok) {
+            throw new Error(`Não foi possível concluir a operação (${resposta.status}).`);
+        }
+
+        return resposta;
+    }
+
+    function mostrarMensagem(texto, erro = false) {
+        mensagem.textContent = texto;
+        mensagem.classList.toggle('erro', erro);
+    }
+
+    function mostrarErroCampo(campo, texto) {
+        const erro = document.getElementById(campo.getAttribute('aria-describedby'));
+        erro.textContent = texto;
+        erro.hidden = !texto;
+
+        if (texto) {
+            campo.setAttribute('aria-invalid', 'true');
+        } else {
+            campo.removeAttribute('aria-invalid');
+        }
+    }
+
+    function validarCampo(campo, valor) {
+        if (campo.validity.badInput) {
+            return 'Informe um número válido.';
+        }
+        if (!valor) {
+            return campo.required ? 'Preencha este campo.' : '';
+        }
+        if (campo.maxLength >= 0 && valor.length > campo.maxLength) {
+            return `Use até ${campo.maxLength} caracteres.`;
+        }
+        if (campo.name === 'link' &&
+                (campo.validity.typeMismatch || !/^https?:\/\/[^/\s?#]+[^\s]*$/i.test(valor))) {
+            return 'Informe um link válido que comece com https:// ou http://.';
+        }
+        if (campo.name === 'cargaHoraria' && !/^\d+$/.test(valor)) {
+            return 'Informe a carga horária em horas inteiras.';
+        }
+        if (campo.validity.rangeUnderflow || campo.validity.rangeOverflow) {
+            return campo.name === 'valor'
+                ? 'Informe um valor entre R$ 0 e R$ 9.999.999.999,99.'
+                : 'Informe de 1 a 2.147.483.647 horas.';
+        }
+        if (campo.name === 'valor' && !/^\d+(?:\.\d{1,2})?$/.test(valor)) {
+            return 'Informe um valor com até duas casas decimais.';
+        }
+        return '';
+    }
+
+    function atualizarControles(ocupado) {
+        operacaoEmAndamento = ocupado;
+
+        for (const controle of formulario.elements) {
+            controle.disabled = ocupado;
+        }
+        for (const botao of lista.querySelectorAll('button')) {
+            botao.disabled = ocupado;
+        }
+    }
+
+    function encerrarEdicao() {
+        idEmEdicao = null;
+        formulario.reset();
+
+        for (const campo of campos) {
+            mostrarErroCampo(campo, '');
+        }
+
+        tituloFormulario.textContent = 'Cadastrar curso';
+        salvar.textContent = 'Cadastrar';
+        cancelar.hidden = true;
+    }
+
+    function editar(curso) {
+        idEmEdicao = curso.id;
+
+        for (const campo of campos) {
+            mostrarErroCampo(campo, '');
+            campo.value = curso[campo.name] ?? '';
+        }
+
+        tituloFormulario.textContent = 'Editar curso';
+        salvar.textContent = 'Salvar alterações';
+        cancelar.hidden = false;
+        mostrarMensagem('');
+        formulario.elements.namedItem('titulo').focus();
+    }
+
+    function criarBotao(texto, classe, acao) {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = classe;
+        botao.textContent = texto;
+        botao.disabled = operacaoEmAndamento;
+        botao.addEventListener('click', acao);
+        return botao;
+    }
+
+    function criarLinha(curso) {
+        const linha = document.createElement('tr');
+        const valores = [
+            curso.titulo,
+            curso.instituicao,
+            curso.area,
+            curso.cargaHoraria,
+            curso.valor == null ? null : moeda.format(curso.valor)
+        ];
+
+        for (const valor of valores) {
+            linha.insertCell().textContent = valor ?? '—';
+        }
+
+        const acoes = document.createElement('div');
+        acoes.className = 'acoes';
+        acoes.append(
+            criarBotao('Editar', 'secundario', () => editar(curso)),
+            criarBotao('Excluir', 'excluir', () => excluir(curso))
+        );
+        linha.insertCell().append(acoes);
+
+        return linha;
+    }
+
+    async function carregarCursos() {
+        estadoLista.textContent = 'Carregando…';
+        estadoLista.classList.remove('erro');
+
+        try {
+            const resposta = await requisitar(urlCursos);
+            const cursos = await resposta.json();
+
+            lista.replaceChildren(...cursos.map(criarLinha));
+            tabela.hidden = cursos.length === 0;
+            estadoLista.textContent = cursos.length ? '' : 'Nenhum curso cadastrado.';
+        } catch (erro) {
+            lista.replaceChildren();
+            tabela.hidden = true;
+            estadoLista.textContent = `Falha ao carregar os cursos. ${erro.message}`;
+            estadoLista.classList.add('erro');
+        }
+    }
+
+    async function excluir(curso) {
+        if (operacaoEmAndamento || !window.confirm(`Excluir o curso "${curso.titulo}"?`)) {
+            return;
+        }
+
+        atualizarControles(true);
+        mostrarMensagem('');
+
+        try {
+            await requisitar(`${urlCursos}/${curso.id}`, 'DELETE');
+
+            if (idEmEdicao === curso.id) {
+                encerrarEdicao();
+            }
+
+            mostrarMensagem('Curso excluído.');
+            await carregarCursos();
+        } catch (erro) {
+            mostrarMensagem(erro.message, true);
+        } finally {
+            atualizarControles(false);
+        }
+    }
+
+    for (const campo of campos) {
+        campo.addEventListener('input', () => mostrarErroCampo(campo, ''));
+    }
+
+    cancelar.addEventListener('click', () => {
+        encerrarEdicao();
+        mostrarMensagem('');
+    });
+
+    formulario.addEventListener('submit', async evento => {
+        evento.preventDefault();
+
+        if (operacaoEmAndamento) {
+            return;
+        }
+
+        mostrarMensagem('');
+        const dados = {};
+        let primeiroInvalido = null;
+
+        for (const campo of campos) {
+            const valor = campo.value.trim();
+            const erro = validarCampo(campo, valor);
+            mostrarErroCampo(campo, erro);
+
+            if (erro) {
+                primeiroInvalido ??= campo;
+            }
+
+            dados[campo.name] = campo.name === 'cargaHoraria' && valor
+                ? Number(valor)
+                : valor || null;
+        }
+
+        if (primeiroInvalido) {
+            mostrarMensagem('Confira os campos destacados.', true);
+            primeiroInvalido.focus();
+            return;
+        }
+
+        const editando = idEmEdicao !== null;
+        const url = editando ? `${urlCursos}/${idEmEdicao}` : urlCursos;
+
+        atualizarControles(true);
+
+        try {
+            await requisitar(url, editando ? 'PUT' : 'POST', dados);
+            encerrarEdicao();
+            mostrarMensagem(editando ? 'Alterações salvas.' : 'Cadastro concluído.');
+            await carregarCursos();
+        } catch (erro) {
+            mostrarMensagem(erro.message, true);
+        } finally {
+            atualizarControles(false);
+        }
+    });
+
+    carregarCursos();
+</script>
+</body>
+</html>

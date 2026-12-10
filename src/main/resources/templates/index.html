@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rumo Certo | Planeje sua mudança de carreira</title>
+
+    <style>
+        :root {
+            --azul: #142f46;
+            --azul-secundario: #203e57;
+            --verde: #79ddc5;
+            --ambar: #efb85b;
+            --fundo: #f5f7fa;
+            --texto: #526372;
+            --borda: #e2e8ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--azul);
+            background: var(--fundo);
+        }
+
+        .largura {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--azul);
+            color: white;
+        }
+
+        .menu {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            color: var(--verde);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+        }
+
+        nav a {
+            color: #d9e4ec;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        .hero {
+            background: var(--azul);
+            color: white;
+            padding: 65px 0 75px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        h1 {
+            margin: 0;
+            max-width: 620px;
+            font-size: clamp(38px, 4.8vw, 59px);
+            line-height: 1.1;
+            font-weight: 750;
+            letter-spacing: -2px;
+        }
+
+        .resumo {
+            max-width: 420px;
+            margin: 23px 0 28px;
+            color: #cbd9e4;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        .botao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 16px 24px;
+            border-radius: 9px;
+            background: var(--verde);
+            color: var(--azul);
+            text-decoration: none;
+            font-weight: 750;
+            font-size: 15px;
+        }
+
+        .botao:hover {
+            background: #96e7d4;
+        }
+
+        .apoio {
+            margin: 17px 0 0;
+            font-size: 13px;
+            color: #b8cad8;
+        }
+
+        .painel {
+            padding: 28px;
+            background: var(--azul-secundario);
+            border: 1px solid #ffffff20;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px #07172330;
+        }
+
+        .painel-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 20px;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .painel-titulo h2 {
+            margin: 0;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 0;
+        }
+
+        .seta {
+            color: var(--ambar);
+            font-size: 27px;
+        }
+
+        .etapa {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .etapa + .etapa {
+            border-top: 1px solid #ffffff12;
+        }
+
+        .numero {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #ffffff35;
+            border-radius: 10px;
+            color: #dbe7ef;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .etapa:last-child .numero {
+            border-color: var(--ambar);
+            color: var(--ambar);
+        }
+
+        .etapa h3 {
+            margin: 0 0 5px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .etapa p {
+            margin: 0;
+            color: #c3d2de;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .recursos {
+            padding: 50px 0;
+        }
+
+        .titulo-secao {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.3;
+            letter-spacing: -0.8px;
+        }
+
+        .titulo-secao p {
+            margin: 9px 0 0;
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .card {
+            padding: 25px 22px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+        }
+
+        .card-numero {
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--ambar);
+            color: var(--texto);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            margin: 19px 0 10px;
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--texto);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .sobre {
+            margin-bottom: 45px;
+            padding: 30px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .sobre h2 {
+            font-size: 23px;
+        }
+
+        .sobre p {
+            max-width: 650px;
+            margin: 10px 0 0;
+            color: var(--texto);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .sobre a {
+            flex-shrink: 0;
+            color: var(--azul);
+            font-weight: 700;
+            font-size: 14px;
+            text-underline-offset: 5px;
+        }
+
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--borda);
+            color: var(--texto);
+            font-size: 12px;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 5px;
+        }
+
+        @media (max-width: 950px) {
+            .hero-grid {
+                gap: 30px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .menu {
+                min-height: 75px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 40px 0 45px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            h1 {
+                max-width: 550px;
+                font-size: clamp(38px, 7.5vw, 52px);
+                letter-spacing: -1.5px;
+            }
+
+            .resumo {
+                font-size: 17px;
+            }
+
+            .painel {
+                padding: 24px;
+            }
+
+            .recursos {
+                padding: 35px 0;
+            }
+
+            .sobre {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .largura {
+                width: calc(100% - 32px);
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                padding: 18px 0;
+                gap: 14px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="largura menu">
+            <a href="/" class="logo">
+                Rumo <span>Certo</span>
+            </a>
+
+            <nav aria-label="Menu principal">
+                <a href="#recursos">Como funciona</a>
+                <a href="#sobre">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="titulo-principal">
+            <div class="largura hero-grid">
+                <div>
+                    <h1 id="titulo-principal">
+                        Planeje sua mudança de carreira.
+                    </h1>
+
+                    <p class="resumo">
+                        Descubra suas habilidades e o que aprender
+                        para seguir uma nova profissão.
+                    </p>
+
+                    <a href="/jornada" class="botao">
+                        Começar minha jornada
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <p class="apoio">
+                        Seu tempo. Seu orçamento. Seu próximo passo.
+                    </p>
+                </div>
+
+                <aside class="painel" aria-labelledby="titulo-jornada">
+                    <div class="painel-titulo">
+                        <h2 id="titulo-jornada">Uma mudança com direção</h2>
+                        
+                    </div>
+
+                    <div class="etapa">
+                        <span class="numero" aria-hidden="true">01</span>
+                        <div>
+                            <h3>Sua profissão atual</h3>
+                            <p>Parta da experiência que você já tem.</p>
+                        </div>
+                    </div>
+
+                    <div class="etapa">
+                        <span class="numero" aria-hidden="true">02</span>
+                        <div>
+                            <h3>A carreira que deseja</h3>
+                            <p>Defina a área que quer conhecer.</p>
+                        </div>
+                    </div>
+
+                    <div class="etapa">
+                        <span class="numero" aria-hidden="true">03</span>
+                        <div>
+                            <h3>Seu plano de transição</h3>
+                            <p>Entenda o que desenvolver para chegar lá.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="largura recursos" id="recursos"
+                 aria-labelledby="titulo-recursos">
+
+            <div class="titulo-secao">
+                <h2 id="titulo-recursos">Como funciona</h2>
+                <p>Quatro pilares para planejar sua transição.</p>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <span class="card-numero" aria-hidden="true">01</span>
+                    <h3>Seu perfil</h3>
+                    <p>Sua profissão atual e a área que deseja seguir.</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-numero" aria-hidden="true">02</span>
+                    <h3>Habilidades</h3>
+                    <p>O que você já sabe e o que precisa aprender.</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-numero" aria-hidden="true">03</span>
+                    <h3>Aprendizado</h3>
+                    <p>Estudos e prática que cabem na sua rotina.</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-numero" aria-hidden="true">04</span>
+                    <h3>Salários</h3>
+                    <p>Referências com fonte e região para apoiar sua decisão.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="largura" id="sobre"
+                 aria-labelledby="titulo-sobre">
+            <div class="sobre">
+                <div>
+                    <h2 id="titulo-sobre">Sobre o Rumo Certo</h2>
+                    <p>
+                        Um projeto para ajudar trabalhadores brasileiros
+                        a mudar de carreira com planejamento,
+                        considerando suas habilidades, tempo e orçamento.
+                    </p>
+                </div>
+
+                <a href="#recursos">Conheça os passos ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="largura rodape">
+            <span>Rumo Certo &copy; 2026</span>
+            <span>Planejamento para sua próxima profissão.</span>
+        </div>
+    </footer>
+</body>
+</html>

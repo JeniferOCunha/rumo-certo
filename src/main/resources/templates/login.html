@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Rumo Certo</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #142f46;
+        }
+
+        header {
+            background: #142f46;
+            padding: 23px max(24px, 7%);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            text-decoration: none;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span { color: #79ddc5; }
+
+        main {
+            width: min(950px, calc(100% - 40px));
+            margin: 55px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e2e8ef;
+        }
+
+        .apresentacao {
+            background: #142f46;
+            color: white;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detalhe {
+            width: 35px;
+            height: 3px;
+            background: #efb85b;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            font-size: 36px;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .apresentacao p {
+            margin: 0;
+            color: #cbd9e4;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .formulario { padding: 40px 35px; }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .descricao {
+            margin: 0 0 27px;
+            color: #526372;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .campo { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe3eb;
+            border-radius: 8px;
+            background: #fbfcfd;
+            color: #142f46;
+            font: inherit;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #142f46;
+            outline-offset: 2px;
+        }
+
+        .senha-container { position: relative; }
+
+        .senha-container input { padding-right: 92px; }
+
+        .alternar-senha {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: #142f46;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .alternar-senha:hover { background: #eaf0f5; }
+
+        .entrar-botao {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #79ddc5;
+            color: #142f46;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .entrar-botao:hover { background: #96e7d4; }
+
+        .aviso {
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .erro {
+            background: #fff0f0;
+            color: #922727;
+        }
+
+        .sucesso {
+            background: #edf3f9;
+            color: #142f46;
+        }
+
+        .cadastro {
+            margin: 24px 0 0;
+            text-align: center;
+            color: #526372;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: #142f46;
+            text-underline-offset: 4px;
+        }
+
+        .cadastro a { font-weight: 700; }
+
+        .voltar {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #efb85b;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                grid-template-columns: 1fr;
+                margin: 28px auto;
+            }
+
+            .apresentacao { padding: 30px 25px; }
+            h1 { font-size: 30px; }
+            .formulario { padding: 30px 25px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a th:href="@{/}" class="logo">
+            Rumo <span>Certo</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="apresentacao">
+            <div class="detalhe" aria-hidden="true"></div>
+            <h1>Seu próximo passo começa aqui.</h1>
+            <p>Entre para planejar sua mudança de carreira.</p>
+        </section>
+
+        <section class="formulario" aria-labelledby="titulo-login">
+            <h2 id="titulo-login">Entrar</h2>
+            <p class="descricao">Acesse sua conta para continuar.</p>
+
+            <div th:if="${param.error}"
+                 class="aviso erro"
+                 role="alert">
+                E-mail ou senha inválidos.
+            </div>
+
+            <div th:if="${param.cadastrado}"
+                 class="aviso sucesso"
+                 role="status">
+                Conta criada! Entre com seu e-mail e senha.
+            </div>
+
+            <div th:if="${param.logout}"
+                 class="aviso sucesso"
+                 role="status">
+                Você saiu da sua conta.
+            </div>
+			<div th:if="${param.senhaAlterada}"
+			     class="aviso sucesso"
+			     role="status">
+			    Senha alterada! Entre com sua nova senha.
+			</div>
+            <form th:action="@{/login}" method="post">
+                <div class="campo">
+                    <label for="email">E-mail</label>
+
+                    <input id="email"
+                           name="username"
+                           type="email"
+                           autocomplete="username"
+                           maxlength="254"
+                           placeholder="voce@exemplo.com"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+
+                    <div class="senha-container">
+                        <input id="senha"
+                               name="password"
+                               type="password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button id="alternarSenha"
+                                class="alternar-senha"
+                                type="button"
+                                aria-controls="senha"
+                                aria-label="Mostrar senha">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+				<p style="text-align: right; margin: 0 0 20px; font-size: 13px;">
+				    <a th:href="@{/esqueci-senha}">Esqueci minha senha</a>
+				</p>
+                <button class="entrar-botao" type="submit">
+                    Entrar na minha conta →
+                </button>
+            </form>
+
+            <p class="cadastro">
+                Ainda não tem conta?
+                <a th:href="@{/cadastro}">Criar conta</a>
+            </p>
+
+            <a th:href="@{/}" class="voltar">← Voltar ao início</a>
+        </section>
+    </main>
+
+    <script>
+        const campoSenha = document.getElementById('senha');
+        const botaoSenha = document.getElementById('alternarSenha');
+
+        botaoSenha.addEventListener('click', function () {
+            const mostrar = campoSenha.type === 'password';
+
+            campoSenha.type = mostrar ? 'text' : 'password';
+            botaoSenha.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+            botaoSenha.setAttribute(
+                'aria-label',
+                mostrar ? 'Ocultar senha' : 'Mostrar senha'
+            );
+        });
+    </script>
+</body>
+</html>
