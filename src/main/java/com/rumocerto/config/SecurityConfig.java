@@ -47,13 +47,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
-                .successHandler((request, response, authentication) -> {
-                    boolean administrador = authentication.getAuthorities().stream()
-                            .anyMatch(permissao -> "ROLE_ADMIN".equals(permissao.getAuthority()));
-
-                    String destino = administrador ? "/admin" : "/jornada";
-                    response.sendRedirect(request.getContextPath() + destino);
-                })
+                .defaultSuccessUrl("/app/index.html", true)
                 .failureUrl("/login?error")
                 .permitAll()
             )
